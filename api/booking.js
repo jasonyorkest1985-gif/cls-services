@@ -1,3 +1,5 @@
+import { getDb, ensureLeadsTable } from "./_lib/db.js"
+
 // Vercel Serverless Function — POST /api/booking
 //
 // This replaces the Base44 "Inquiry" entity. It receives { name, phone }
@@ -42,6 +44,24 @@ export default async function handler(req, res) {
     // Pipeline status for the dashboard: new -> contacted -> scheduled -> closed
     status: "new",
     receivedAt: new Date().toISOString(),
+  }
+
+  // Persist to the shared leads table (both CLS sites write here; the
+  // dashboard reads it). Failure to persist never fails the form —
+  // the email below is the backup channel.
+  try {
+    const sql = getDb()
+    if (sql) {
+      await ensureLeadsTable(sql)
+      await sql`
+        INSERT INTO leads (company, division, name, phone, email, service, message, status)
+        VALUES ('cls', ${lead.division}, ${lead.name}, ${lead.phone}, ${lead.email}, ${lead.service}, ${lead.message}, 'new')
+      `
+    } else {
+      console.log("DATABASE_URL not set — lead not persisted:", lead)
+    }
+  } catch (dbErr) {
+    console.error("Lead persistence failed:", dbErr)
   }
 
   const apiKey = process.env.RESEND_API_KEY
