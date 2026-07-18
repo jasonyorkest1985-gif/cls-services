@@ -21,10 +21,8 @@ export const DIVISIONS = {
     shortName: "Auto Body & Mechanic",
     tagline: "American Muscle & Restoration",
     primary: false,
-    contactName: "Jamey Johnson",
-    contactRole: "Manager, Body Shop & Restoration",
-    phoneDisplay: "(817) 901-4909",
-    phoneHref: "tel:+18179014909",
+    phoneDisplay: "(682) 803-8346",
+    phoneHref: "tel:+16828038346",
     services: [
       "Body Work",
       "Mechanical Repair",

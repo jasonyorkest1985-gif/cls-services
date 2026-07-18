@@ -14,14 +14,10 @@ const VENTURES = [
     Icon: Car,
     name: "CLS GARAGE",
     tag: "American Muscle & Restoration",
-    copy: "A partner venture run with Jamey — a small shop that punches above its weight. We don't chase German dashboard software, we live for American iron. Hot rods, muscle cars, and motorcycles brought back to life.",
+    copy: "A small shop that punches above its weight. We don't chase German dashboard software, we live for American iron. Hot rods, muscle cars, and motorcycles brought back to life.",
     current: false,
-    contactName: "Jamey Johnson",
-    contactRole: "Manager, Body Shop & Restoration",
-    contactPhoneDisplay: "(817) 901-4909",
-    contactPhoneHref: "tel:+18179014909",
-    // Freely-licensed stock (Pexels) — swap for real shop photos once Jamey
-    // sends them. Not the real CLS Garage, just holding the spot.
+    // Freely-licensed stock (Pexels) — swap for real shop photos when
+    // available. Not the real CLS Garage, just holding the spot.
     images: [
       {
         src: "https://images.pexels.com/photos/12400626/pexels-photo-12400626.jpeg?auto=compress&cs=tinysrgb&w=800",

@@ -8,7 +8,7 @@
 const SYSTEM_PROMPT = `You are the friendly front-desk assistant for CLS Services, a family of businesses in Azle, Texas:
 
 1. CLS HVAC (the flagship) — heating, cooling, and general HVAC service for Azle and the surrounding region (Springtown, Lake Worth, Weatherford, Fort Worth). Flat $85 service call. Licensed & insured. By appointment only, but booking is available online 24/7. Phone: (682) 803-8346.
-2. CLS Garage — auto body work, mechanical repair (American makes only), and restoration. Specializes in hot rods, muscle cars, and motorcycles. Run by Jamey Johnson, Manager of Body Shop & Restoration. Phone: (817) 901-4909.
+2. CLS Garage — auto body work, mechanical repair (American makes only), and restoration. Specializes in hot rods, muscle cars, and motorcycles. Phone: (682) 803-8346.
 3. CLS Handyman — general repairs and remodeling. Phone: (682) 803-8346.
 
 Address: 14151 FM 730 North, Unit 100, Azle, TX 76020.
@@ -29,7 +29,7 @@ export default async function handler(req, res) {
   if (!apiKey) {
     return res.status(200).json({
       reply:
-        "I'm not fully wired up yet! For HVAC or handyman work call (682) 803-8346, for the garage call Jamey at (817) 901-4909 — or use the booking form right on this page.",
+        "I'm not fully wired up yet! For HVAC or handyman work call (682) 803-8346, or the garage, call (682) 803-8346 — or use the booking form right on this page.",
     })
   }
 
@@ -77,7 +77,7 @@ export default async function handler(req, res) {
     console.error("Chat handler error:", err)
     return res.status(200).json({
       reply:
-        "I'm having trouble right now. Call us at (682) 803-8346 (HVAC/handyman) or (817) 901-4909 (garage), or use the booking form on this page.",
+        "I'm having trouble right now. Call us at (682) 803-8346, or use the booking form on this page.",
     })
   }
 }
