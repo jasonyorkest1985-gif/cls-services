@@ -77,7 +77,7 @@ export default async function handler(req, res) {
     console.error("Chat handler error:", err)
     return res.status(200).json({
       reply:
-        "I'm having trouble right now. Call us at (682) 803-8346, or use the booking form on this page.",
+        "I'm not able to help with that right now — please use the booking form on this page, or check the contact info in the footer.",
     })
   }
 }
